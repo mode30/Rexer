@@ -63,15 +63,13 @@ mod token {
     }
 }
 
-mod testing_ {
-    pub type T = u8;
-}
 mod lexer {
+
+    use std::collections::HashMap;
 
     use crate::{
         token::{self, TokenType},
-        // token_type::{self, Token},
-        token_type::Token,
+        token_type::{self, Token},
     };
     // use crate::token_type;
     //
@@ -102,7 +100,27 @@ mod lexer {
             }
         }
 
-        fn read_identifier(&mut self) -> String {}
+        fn lookup_ident(&mut self, ident: &str) -> token::TokenType {
+            match ident {
+                "fn" => TokenType::Function,
+                "let" => TokenType::Let,
+                _ => TokenType::Illegal,
+            }
+        }
+        fn read_identifier(&mut self) -> String {
+            let position = self.position;
+            while Lexer::is_letter(self.ch) {
+                self.read_char();
+            }
+
+            let result: Vec<_> = self.input.as_bytes()[position..self.position].to_vec();
+            let string = String::from_utf8(result).unwrap();
+            string
+        }
+        fn is_letter(ch: u8) -> bool {
+            let result = (ch as char).is_alphabetic() || ch == b'_';
+            result
+        }
         pub fn next_token(&mut self) -> Token {
             //ascci representation in this order
             //{'=',';','(',')',','}
@@ -120,29 +138,24 @@ mod lexer {
                         type_: TokenType::Eof,
                         literal: "".to_string(),
                     };
-                    token_struct
+                    return token_struct;
                 }
                 _ => {
-                    if let Some(state) = self.is_letter() {
-                        if state {
-                            Token {
-                                literal: self.read_identifier(),
-                            }
-                        } else {
-                            Self::new_token(token::TokenType::Illegal, self.ch)
-                        }
+                    if Lexer::is_letter(self.ch) {
+                        let literal = self.read_identifier();
+                        let type_ = self.lookup_ident(&literal);
+                        return Token {
+                            type_: type_,
+                            literal: literal,
+                        };
+                    } else {
+                        let result = Self::new_token(token::TokenType::Illegal, self.ch);
+                        result
                     }
                 }
             };
             self.read_char();
             result
-        }
-        fn is_letter(&self) -> Option<bool> {
-            let result = (self.ch as char).is_alphabetic();
-            match result {
-                true => Some(result),
-                false => None,
-            }
         }
         fn read_char(&mut self) {
             if self.read_position >= self.input.len() {
