@@ -201,8 +201,11 @@ mod lexer {
         }
 
         fn skip_white_space(&mut self) {
-            let char_rep = self.ch as char;
-            while char_rep == ' ' || char_rep == '\t' || char_rep == '\n' || char_rep == '\r' {
+            while self.ch as char == ' '
+                || self.ch as char == '\t'
+                || self.ch as char == '\n'
+                || self.ch as char == '\r'
+            {
                 self.read_char();
             }
         }
