@@ -132,7 +132,7 @@ mod lexer {
                 "if" => TokenType::If,
                 "else" => TokenType::Else,
                 "return" => TokenType::Return,
-                _ => TokenType::Illegal,
+                _ => TokenType::Ident,
             }
         }
         fn read_identifier(&mut self) -> String {
@@ -243,79 +243,80 @@ mod lexer {
         use super::*;
         #[test]
 
-        // fn test_next_token() {
-        //     #[derive(Debug)]
-        //     struct Test {
-        //         expected_type: token::TokenType,
-        //         expecte_literal: String,
-        //     }
-        //     let input = "=+(){},;";
-        //     // let input = "let five=5;
-        //     // let ten =10;
-        //     //
-        //     // let add =fn(x,y){
-        //     // x+y
-        //     // };
-        //     // let result=add(five,ten);
-        //     //     ";
-        //
-        //     let test = [
-        //         Test {
-        //             expected_type: TokenType::Assign,
-        //             expecte_literal: "=".to_owned(),
-        //         },
-        //         Test {
-        //             expected_type: TokenType::Plus,
-        //             expecte_literal: "+".to_owned(),
-        //         },
-        //         Test {
-        //             expected_type: TokenType::Lparen,
-        //             expecte_literal: "(".to_owned(),
-        //         },
-        //         Test {
-        //             expected_type: TokenType::Rparen,
-        //             expecte_literal: ")".to_owned(),
-        //         },
-        //         Test {
-        //             expected_type: TokenType::Lbrace,
-        //             expecte_literal: "{".to_owned(),
-        //         },
-        //         Test {
-        //             expected_type: TokenType::Rbrace,
-        //             expecte_literal: "}".to_owned(),
-        //         },
-        //         Test {
-        //             expected_type: TokenType::Comma,
-        //             expecte_literal: ",".to_owned(),
-        //         },
-        //         Test {
-        //             expected_type: TokenType::Semicolon,
-        //             expecte_literal: ";".to_owned(),
-        //         },
-        //         Test {
-        //             expected_type: TokenType::Eof,
-        //             expecte_literal: "".to_owned(),
-        //         },
-        //     ];
-        //     let mut l = Lexer::new(input.to_string());
-        //     for (i, tt) in test.iter().enumerate() {
-        //         let tok = l.next_token();
-        //         if tok.type_ != tt.expected_type {
-        //             panic!(
-        //                 "tests:{}-tokentype wrong. expeced:{},got {}",
-        //                 i, tt.expected_type, tok.type_
-        //             )
-        //         }
-        //         if tok.literal != tt.expecte_literal {
-        //             panic!(
-        //                 "tests:{}-literal wrong. expeced:{},got {}",
-        //                 i, tt.expecte_literal, tok.literal
-        //             )
-        //         }
-        //     }
-        // }
+        fn test_next_token_1() {
+            #[derive(Debug)]
+            struct Test {
+                expected_type: token::TokenType,
+                expecte_literal: String,
+            }
+            let input = "=+(){},;";
+            // let input = "let five=5;
+            // let ten =10;
+            //
+            // let add =fn(x,y){
+            // x+y
+            // };
+            // let result=add(five,ten);
+            //     ";
 
-        fn test_next_token() {
+            let test = [
+                Test {
+                    expected_type: TokenType::Assign,
+                    expecte_literal: "=".to_owned(),
+                },
+                Test {
+                    expected_type: TokenType::Plus,
+                    expecte_literal: "+".to_owned(),
+                },
+                Test {
+                    expected_type: TokenType::Lparen,
+                    expecte_literal: "(".to_owned(),
+                },
+                Test {
+                    expected_type: TokenType::Rparen,
+                    expecte_literal: ")".to_owned(),
+                },
+                Test {
+                    expected_type: TokenType::Lbrace,
+                    expecte_literal: "{".to_owned(),
+                },
+                Test {
+                    expected_type: TokenType::Rbrace,
+                    expecte_literal: "}".to_owned(),
+                },
+                Test {
+                    expected_type: TokenType::Comma,
+                    expecte_literal: ",".to_owned(),
+                },
+                Test {
+                    expected_type: TokenType::Semicolon,
+                    expecte_literal: ";".to_owned(),
+                },
+                Test {
+                    expected_type: TokenType::Eof,
+                    expecte_literal: "".to_owned(),
+                },
+            ];
+            let mut l = Lexer::new(input.to_string());
+            for (i, tt) in test.iter().enumerate() {
+                let tok = l.next_token();
+                if tok.type_ != tt.expected_type {
+                    panic!(
+                        "tests:{}-tokentype wrong. expeced:{},got {}",
+                        i, tt.expected_type, tok.type_
+                    )
+                }
+                if tok.literal != tt.expecte_literal {
+                    panic!(
+                        "tests:{}-literal wrong. expeced:{},got {}",
+                        i, tt.expecte_literal, tok.literal
+                    )
+                }
+            }
+        }
+
+        #[test]
+        fn test_next_token_2() {
             let input = "let five=5;
         let ten =10;
 
