@@ -65,7 +65,7 @@ mod token {
 
 mod lexer {
 
-    use std::collections::HashMap;
+    // use std::collections::HashMap;
 
     use crate::{
         token::{self, TokenType},
@@ -124,6 +124,7 @@ mod lexer {
         pub fn next_token(&mut self) -> Token {
             //ascci representation in this order
             //{'=',';','(',')',','}
+            self.skip_white_space();
             let result = match self.ch {
                 61 => Self::new_token(token::TokenType::Assign, self.ch),
                 59 => Self::new_token(token::TokenType::Semicolon, self.ch),
@@ -156,6 +157,17 @@ mod lexer {
             };
             self.read_char();
             result
+        }
+
+        fn skip_white_space(&mut self){
+            let  char_rep=self.ch as char;
+            while char_rep ==' ' || char_rep =='\t' || char_rep =='\n' || char_rep =='\r'{
+                self.read_char();
+            }
+
+        }
+        fn read_number(&self)string{
+
         }
         fn read_char(&mut self) {
             if self.read_position >= self.input.len() {
