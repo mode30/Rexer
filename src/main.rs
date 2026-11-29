@@ -28,6 +28,13 @@ mod token {
         Int,
         Assign,
         Plus,
+        Minus,
+        Bang,
+        Asterix,
+        Slash,
+
+        Lt,
+        Gt,
 
         Comma,
         Semicolon,
@@ -57,6 +64,12 @@ mod token {
                 TokenType::Lbrace => "Lbrace",
                 TokenType::Function => "Function",
                 TokenType::Let => "Let",
+                TokenType::Minus => "Minus",
+                TokenType::Bang => "Bang",
+                TokenType::Asterix => "Asterix",
+                TokenType::Slash => "Slash",
+                TokenType::Lt => "Less-than",
+                TokenType::Gt => "Greater-than",
             };
             write!(f, "{}", s)
         }
@@ -134,6 +147,12 @@ mod lexer {
                 43 => Self::new_token(token::TokenType::Plus, self.ch),
                 123 => Self::new_token(token::TokenType::Lbrace, self.ch),
                 125 => Self::new_token(token::TokenType::Rbrace, self.ch),
+                b'-' => Self::new_token(token::TokenType::Minus, self.ch),
+                b'!' => Self::new_token(token::TokenType::Bang, self.ch),
+                b'*' => Self::new_token(token::TokenType::Asterix, self.ch),
+                b'/' => Self::new_token(token::TokenType::Slash, self.ch),
+                b'<' => Self::new_token(token::TokenType::Lt, self.ch),
+                b'>' => Self::new_token(token::TokenType::Gt, self.ch),
                 0 => {
                     let token_struct: Token = Token {
                         type_: TokenType::Eof,
@@ -149,15 +168,14 @@ mod lexer {
                             type_: type_,
                             literal: literal,
                         };
-                    } else if self.ch.is_ascii_digit(){
+                    } else if self.ch.is_ascii_digit() {
                         let type_ = TokenType::Int;
                         let literal = self.read_number();
                         return Token {
                             type_: type_,
                             literal: literal,
                         };
-
-                    }else {
+                    } else {
                         let result = Self::new_token(token::TokenType::Illegal, self.ch);
                         result
                     }
@@ -167,30 +185,27 @@ mod lexer {
             result
         }
 
-        fn skip_white_space(&mut self){
-            let  char_rep=self.ch as char;
-            while char_rep ==' ' || char_rep =='\t' || char_rep =='\n' || char_rep =='\r'{
+        fn skip_white_space(&mut self) {
+            let char_rep = self.ch as char;
+            while char_rep == ' ' || char_rep == '\t' || char_rep == '\n' || char_rep == '\r' {
                 self.read_char();
             }
-
         }
         // fn is_digit(&self)->bool{
         //
         //     return b'0'<= ch && <='9'
         // }
-        fn read_number(&mut self)->String{
-            let postion=self.position;
-            while self.ch.is_ascii_digit(){
+        fn read_number(&mut self) -> String {
+            let postion = self.position;
+            while self.ch.is_ascii_digit() {
                 self.read_char();
-
             }
             // while self.is_digit(){
             //     self.read_char();
             // }
-            let result= self.input.as_bytes()[postion..self.position].to_vec();
-            let new_string_returned=String::from_utf8(result).unwrap();
+            let result = self.input.as_bytes()[postion..self.position].to_vec();
+            let new_string_returned = String::from_utf8(result).unwrap();
             new_string_returned
-            
         }
         fn read_char(&mut self) {
             if self.read_position >= self.input.len() {
@@ -290,6 +305,10 @@ mod lexer {
         x+y
         };
         let result=add(five,ten);
+
+let result = add(five, ten);
+!-/*5;
+5 < 10 > 5;
             ";
             let tests_1 =
                 token_type::Token::new_token_constructor(token::TokenType::Let, "let".to_string());
@@ -385,14 +404,46 @@ mod lexer {
                 token::TokenType::Semicolon,
                 ";".to_string(),
             );
-            let test_36 =
-                token_type::Token::new_token_constructor(token::TokenType::Eof, "".to_string());
 
-            let tests: [Token; 36] = [
+            let test_36 =
+                token_type::Token::new_token_constructor(token::TokenType::Bang, "!".to_string());
+            let test_37 =
+                token_type::Token::new_token_constructor(token::TokenType::Minus, "-".to_string());
+            let test_38 =
+                token_type::Token::new_token_constructor(token::TokenType::Slash, "/".to_string());
+            let test_39 = token_type::Token::new_token_constructor(
+                token::TokenType::Asterix,
+                "*".to_string(),
+            );
+            let test_40 =
+                token_type::Token::new_token_constructor(token::TokenType::Int, "5".to_string());
+            let test_41 = token_type::Token::new_token_constructor(
+                token::TokenType::Semicolon,
+                ";".to_string(),
+            );
+            let test_42 =
+                token_type::Token::new_token_constructor(token::TokenType::Int, "5".to_string());
+            let test_43 =
+                token_type::Token::new_token_constructor(token::TokenType::Lt, "<".to_string());
+            let test_44 =
+                token_type::Token::new_token_constructor(token::TokenType::Int, "10".to_string());
+            let test_45 =
+                token_type::Token::new_token_constructor(token::TokenType::Gt, ">".to_string());
+            let test_46 =
+                token_type::Token::new_token_constructor(token::TokenType::Int, "5".to_string());
+            let test_47 = token_type::Token::new_token_constructor(
+                token::TokenType::Semicolon,
+                ";".to_string(),
+            );
+            let test_48 =
+                token_type::Token::new_token_constructor(token::TokenType::Eof, "".to_string());
+            let tests: [Token; 0b110000] = [
                 tests_1, tests_2, test_3, test_4, test_5, test_6, test_7, test_8, test_9, test_10,
                 test_11, test_12, test_13, test_14, test_15, test_16, test_17, test_18, test_19,
                 test_20, test_21, test_22, test_23, test_24, test_25, test_26, test_27, test_28,
-                test_29, test_30, test_31, test_32, test_33, test_34, test_35, test_36,
+                test_29, test_30, test_31, test_32, test_33, test_34, test_35, test_36, test_37,
+                test_38, test_39, test_40, test_41, test_42, test_43, test_44, test_45, test_46,
+                test_47, test_48,
             ];
             let mut l = Lexer::new(input.to_string());
             for (i, tt) in tests.iter().enumerate() {
