@@ -45,6 +45,11 @@ mod token {
 
         Function,
         Let,
+        True,
+        False,
+        If,
+        Else,
+        Return,
     }
 
     impl Display for TokenType {
@@ -70,6 +75,11 @@ mod token {
                 TokenType::Slash => "Slash",
                 TokenType::Lt => "Less-than",
                 TokenType::Gt => "Greater-than",
+                TokenType::True => "True",
+                TokenType::False => "False",
+                TokenType::If => "If",
+                TokenType::Else => "Else",
+                TokenType::Return => "Return",
             };
             write!(f, "{}", s)
         }
@@ -82,7 +92,7 @@ mod lexer {
 
     use crate::{
         token::{self, TokenType},
-        token_type::{self, Token},
+        token_type::Token,
     };
     // use crate::token_type;
     //
@@ -117,6 +127,11 @@ mod lexer {
             match ident {
                 "fn" => TokenType::Function,
                 "let" => TokenType::Let,
+                "true" => TokenType::True,
+                "false" => TokenType::False,
+                "if" => TokenType::If,
+                "else" => TokenType::Else,
+                "return" => TokenType::Return,
                 _ => TokenType::Illegal,
             }
         }
@@ -306,9 +321,14 @@ mod lexer {
         };
         let result=add(five,ten);
 
-let result = add(five, ten);
-!-/*5;
-5 < 10 > 5;
+        !-/*5;
+        5 < 10 > 5;
+if (5 < 10) {
+return true;
+} else {
+return false;
+
+
             ";
             let tests_1 =
                 token_type::Token::new_token_constructor(token::TokenType::Let, "let".to_string());
@@ -435,15 +455,64 @@ let result = add(five, ten);
                 token::TokenType::Semicolon,
                 ";".to_string(),
             );
+
             let test_48 =
+                token_type::Token::new_token_constructor(token::TokenType::If, "if".to_string());
+            let test_49 =
+                token_type::Token::new_token_constructor(token::TokenType::Lparen, "(".to_string());
+            let test_49 =
+                token_type::Token::new_token_constructor(token::TokenType::Int, "5".to_string());
+            let test_50 =
+                token_type::Token::new_token_constructor(token::TokenType::Lt, "<".to_string());
+            let test_51 =
+                token_type::Token::new_token_constructor(token::TokenType::Int, "10".to_string());
+            let test_52 =
+                token_type::Token::new_token_constructor(token::TokenType::Rparen, ")".to_string());
+            let test_53 =
+                token_type::Token::new_token_constructor(token::TokenType::Lbrace, "{".to_string());
+            let test_54 = token_type::Token::new_token_constructor(
+                token::TokenType::Return,
+                "return".to_string(),
+            );
+            let test_55 = token_type::Token::new_token_constructor(
+                token::TokenType::True,
+                "true".to_string(),
+            );
+            let test_56 = token_type::Token::new_token_constructor(
+                token::TokenType::Semicolon,
+                ";".to_string(),
+            );
+            let test_57 =
+                token_type::Token::new_token_constructor(token::TokenType::Rbrace, "}".to_string());
+            let test_58 = token_type::Token::new_token_constructor(
+                token::TokenType::Else,
+                "else".to_string(),
+            );
+            let test_59 =
+                token_type::Token::new_token_constructor(token::TokenType::Lbrace, "{".to_string());
+            let test_60 = token_type::Token::new_token_constructor(
+                token::TokenType::Return,
+                "return".to_string(),
+            );
+            let test_61 = token_type::Token::new_token_constructor(
+                token::TokenType::False,
+                "false".to_string(),
+            );
+            let test_62 = token_type::Token::new_token_constructor(
+                token::TokenType::Semicolon,
+                ";".to_string(),
+            );
+            let test_63 =
                 token_type::Token::new_token_constructor(token::TokenType::Eof, "".to_string());
-            let tests: [Token; 0b110000] = [
+
+            let tests: [Token; 63] = [
                 tests_1, tests_2, test_3, test_4, test_5, test_6, test_7, test_8, test_9, test_10,
                 test_11, test_12, test_13, test_14, test_15, test_16, test_17, test_18, test_19,
                 test_20, test_21, test_22, test_23, test_24, test_25, test_26, test_27, test_28,
                 test_29, test_30, test_31, test_32, test_33, test_34, test_35, test_36, test_37,
                 test_38, test_39, test_40, test_41, test_42, test_43, test_44, test_45, test_46,
-                test_47, test_48,
+                test_47, test_48, test_49, test_50, test_51, test_52, test_53, test_54, test_55,
+                test_56, test_57, test_58, test_59, test_60, test_61, test_62, test_63,
             ];
             let mut l = Lexer::new(input.to_string());
             for (i, tt) in tests.iter().enumerate() {
