@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "monkey_lang"
+name = "rust_monkey"
 version = "0.1.0"
