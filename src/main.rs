@@ -1,5 +1,9 @@
+// use crate::lexer as other_lexer;
+use std::io::{self, BufRead, Write};
 fn main() {
-    println!("Hello, world!");
+    println!("Hello! This is the Monkey programming language!");
+    println!("Feel free to type in commands");
+    start(io::stdin().lock(), io::stdout()).expect("program failed to run");
 }
 mod token_type {
     use crate::token;
@@ -100,7 +104,7 @@ mod lexer {
     // use crate::token_type;
     //
     #[derive(Debug)]
-    struct Lexer {
+    pub struct Lexer {
         input: String,
         position: usize,
         read_position: usize,
@@ -109,7 +113,7 @@ mod lexer {
     }
 
     impl Lexer {
-        fn new(input: String) -> Self {
+        pub fn new(input: String) -> Self {
             let mut l = Self {
                 input,
                 position: 0,
@@ -165,10 +169,10 @@ mod lexer {
                         let first = String::from(ch_ as char);
                         let second = String::from(self.ch as char);
                         let type_literal = format!("{}{}", first, second);
-                        return Token {
+                        Token {
                             type_: TokenType::Eq,
                             literal: type_literal,
-                        };
+                        }
                     } else {
                         Self::new_token(token::TokenType::Assign, self.ch)
                     }
@@ -181,22 +185,21 @@ mod lexer {
                 123 => Self::new_token(token::TokenType::Lbrace, self.ch),
                 125 => Self::new_token(token::TokenType::Rbrace, self.ch),
                 b'-' => Self::new_token(token::TokenType::Minus, self.ch),
-                // b'!' => Self::new_token(token::TokenType::Bang, self.ch),
                 b'*' => Self::new_token(token::TokenType::Asterix, self.ch),
                 b'/' => Self::new_token(token::TokenType::Slash, self.ch),
                 b'<' => Self::new_token(token::TokenType::Lt, self.ch),
                 b'>' => Self::new_token(token::TokenType::Gt, self.ch),
                 b'!' => {
-                    if self.peek_char() == b'!' {
+                    if self.peek_char() == b'=' {
                         let ch = self.ch;
                         self.read_char();
                         let first = String::from(ch as char);
                         let second = String::from(self.ch as char);
                         let literal_string = format!("{}{}", first, second);
-                        return Token {
+                        Token {
                             type_: TokenType::NotEq,
                             literal: literal_string,
-                        };
+                        }
                     } else {
                         Self::new_token(TokenType::Bang, self.ch)
                     }
@@ -553,8 +556,6 @@ return false;
                 token_type::Token::new_token_constructor(token::TokenType::Int, "10".to_string());
             let test_66 =
                 token_type::Token::new_token_constructor(token::TokenType::Eq, "==".to_string());
-            // let test_67 =
-            //     token_type::Token::new_token_constructor(token::TokenType::Assign, "=".to_string());
             let test_67 =
                 token_type::Token::new_token_constructor(token::TokenType::Int, "10".to_string());
             let test_68 = token_type::Token::new_token_constructor(
@@ -604,6 +605,30 @@ return false;
                     )
                 }
             }
+        }
+    }
+}
+
+const PROMPT: &str = ">> ";
+
+fn start<R: BufRead, W: Write>(input: R, mut out: W) -> io::Result<()> {
+    let mut lines = input.lines();
+    loop {
+        write!(out, "{PROMPT}")?;
+        out.flush()?; // write! doesn't end the line, so the prompt only shows after a flush
+
+        let Some(line) = lines.next() else {
+            return Ok(()); // Ctrl-D (end of input), so exit
+        };
+        let line = line?;
+
+        let mut l = lexer::Lexer::new(line);
+        loop {
+            let tok = l.next_token();
+            if tok.type_ == token::TokenType::Eof {
+                break;
+            }
+            writeln!(out, "{:?}", tok)?;
         }
     }
 }
