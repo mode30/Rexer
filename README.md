@@ -1,6 +1,6 @@
 # Rexer
 
-**Rexer(Rust Lexer)** is a lexer made for the Monkey programming language, written in Rust as opposed to in golang. Monkey is the language from Thorsten Ball's *Writing an Interpreter in Go*. I built Rexer to learn how Rust's memory model differs from Go's, by porting the same code and seeing where Rust pushed back or forced me to handle certain cases.
+**Rexer (Rust Lexer)** is a lexer made for the Monkey programming language, written in Rust as opposed to in golang. Monkey is the language from Thorsten Ball's *Writing an Interpreter in Go*. I built Rexer to learn how Rust's memory model differs from Go's, by porting the same code and seeing where Rust pushed back or forced me to handle certain cases.
 
 Rexer is the first stage of a full interpreter. The parser and evaluator continue in **[Simian](https://github.com/mode30/R-simian)**, which starts from this lexer's history.
 
@@ -40,7 +40,7 @@ Token { type_: Semicolon, literal: ";" }
 ## What I learned about Rust's memory model
 
 - **Who owns the text.** In Go, a token's literal is just a `string`. In Rust I had to choose between an owned `String`, which copies, and a borrowed `&str`, which needs lifetimes. I chose to use String as ownership was easier to reason about and move on, leaving optimization for later stages
-- **Bytes vs characters.** In the Go's `byte` was replaced by u8. I considered that a byte to be specific a u8 had a range of 0 to 255 as max, i also wanted avioded using Rust Bytes representation, this was more of a stylistic chioce,making me not reason about the problem space and more of Rust as a language,
+- **Bytes vs characters.** Replaced `byte` with u8. I considered a byte, and to be specific, a u8 had a range of 0-255 as max, i also avoided using Rust Bytes representation, this was more of a stylistic chioce,making me focus more on the problem space and less about Rust as a language.
 - **Scope**Rust strings are guaranteed UTF-8. I found byte literals (`b'='`) partway through, but the appeal of using the literal ASCII value was educative for me and it also helped me in translating the code better to a zig version which helped me make comparison to c.
 -   **1**Focus on ascii and not UTF-8
 -   **2**using ASCII to represent bytes rather than rust byte format(b'=')
