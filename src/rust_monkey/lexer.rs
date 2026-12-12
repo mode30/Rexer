@@ -50,11 +50,10 @@ impl Lexer {
         }
 
         let result: Vec<_> = self.input.as_bytes()[position..self.position].to_vec();
-        
+
         String::from_utf8(result).unwrap()
     }
     fn is_letter(ch: u8) -> bool {
-        
         (ch as char).is_alphabetic() || ch == b'_'
     }
     pub fn next_token(&mut self) -> Token {
@@ -116,19 +115,12 @@ impl Lexer {
                 if Lexer::is_letter(self.ch) {
                     let literal = self.read_identifier();
                     let type_ = self.lookup_ident(&literal);
-                    return Token {
-                        type_,
-                        literal,
-                    };
+                    return Token { type_, literal };
                 } else if self.ch.is_ascii_digit() {
                     let type_ = TokenType::Int;
                     let literal = self.read_number();
-                    return Token {
-                        type_,
-                        literal,
-                    };
+                    return Token { type_, literal };
                 } else {
-                    
                     Self::new_token(token::TokenType::Illegal, self.ch)
                 }
             }
@@ -167,7 +159,7 @@ impl Lexer {
         //     self.read_char();
         // }
         let result = self.input.as_bytes()[postion..self.position].to_vec();
-        
+
         String::from_utf8(result).unwrap()
     }
     fn read_char(&mut self) {
