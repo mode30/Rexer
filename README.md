@@ -40,13 +40,13 @@ Token { type_: Semicolon, literal: ";" }
 ## What I learned about Rust's memory model
 
 - **Who owns the text.** In Go, a token's literal is just a `string`. In Rust I had to choose between an owned `String`, which copies, and a borrowed `&str`, which needs lifetimes. I chose to use String as ownership was easier to reason about and move on, leaving optimization for later stages
-- **Bytes vs characters.** In the Go's `byte` was replaced by u8. I considered that a byte to be specific a u8 had a range of 0 to 255 as max, i aslo wanted to aviod using Rust Bytes type as this required the use of lifetime represented by <'a> and it has a way of contaminating the code base ,making me not reason about the problem space and more of Rust as a language,
-- **Scope**Rust strings are guaranteed UTF-8. I found byte literals (`b'='`) partway through, but the appeal of using the literal ascii value was educative for me and it also helped me in translating the code better to a zig version which helped me make comparison to c.
+- **Bytes vs characters.** In the Go's `byte` was replaced by u8. I considered that a byte to be specific a u8 had a range of 0 to 255 as max, i also wanted avioded using Rust Bytes representation, this was more of a stylistic chioce,making me not reason about the problem space and more of Rust as a language,
+- **Scope**Rust strings are guaranteed UTF-8. I found byte literals (`b'='`) partway through, but the appeal of using the literal ASCII value was educative for me and it also helped me in translating the code better to a zig version which helped me make comparison to c.
 -   **1**Focus on ascii and not UTF-8
--   **2**using asii to represent bytes rather than rust byte format(b'=')
+-   **2**using ASCII to represent bytes rather than rust byte format(b'=')
 - **Testing.** `#[test]` and `assert_eq!` made table-driven tests easy and also helped me appreciate testing more and has taken me down the road of using TDD even more.
 
 ## Related
 
-- **[Simian](https://github.com/mode30/R-simian-rust-simian-)**: the full Monkey interpreter in Rust (parser and evaluator), built on this lexer
+- **[Simian](https://github.com/mode30/R-simian)**: the full Monkey interpreter in Rust (parser and evaluator), built on this lexer
 - **[monty_monkey](https://github.com/mode30/monty_monkey)**: Monkey implementation in Python(this would be focused on learning how an interpreter works in respect to building mine for a future project)
