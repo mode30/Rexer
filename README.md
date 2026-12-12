@@ -41,7 +41,7 @@ Token { type_: Semicolon, literal: ";" }
 
 - **Who owns the text.** In Go, a token's literal is just a `string`. In Rust I had to choose between an owned `String`, which copies, and a borrowed `&str`, which needs lifetimes. I chose to use String as ownership was easier to reason about and move on, leaving optimization for later stages
 - **Bytes vs characters.** Replaced `byte` with u8. I considered a byte, and to be specific, a u8 had a range of 0-255 as max, i also avoided using Rust Bytes representation, this was more of a stylistic chioce,making me focus more on the problem space and less about Rust as a language.
-- **Scope**Rust strings are guaranteed UTF-8. I found byte literals (`b'='`) partway through, but the appeal of using the literal ASCII value was educative for me and it also helped me in translating the code better to a zig version which helped me make comparison to c.
+- **Scope.** Rust strings are guaranteed UTF-8. I found byte literals (`b'='`) partway through, but the appeal of using the literal ASCII value was educative for me and it also helped me in translating the code better to a Zig version which helped me make comparison to c.
 -   **1**Focus on ascii and not UTF-8
 -   **2**using ASCII to represent bytes rather than rust byte format(b'=')
 - **Testing.** `#[test]` and `assert_eq!` made table-driven tests easy and also helped me appreciate testing more and has taken me down the road of using TDD even more.
