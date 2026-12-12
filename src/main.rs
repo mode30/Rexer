@@ -1,12 +1,11 @@
 // use monkey_lang::rust_monkey::{lexer::Lexer,token::TokenType,token_type::Token};
-use rust_monkey::rust_monkey::{lexer::Lexer,token};
+use rust_monkey::rust_monkey::{lexer::Lexer, token};
 use std::io::{self, BufRead, Write};
 fn main() {
     println!("Hello! This is the Monkey programming language!");
     println!("Feel free to type in commands");
     start(io::stdin().lock(), io::stdout()).expect("program failed to run");
 }
-
 
 const PROMPT: &str = ">> ";
 
